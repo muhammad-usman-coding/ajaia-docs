@@ -38,7 +38,7 @@ function EditorInner({ content, editable, onChange }: Props) {
 
   useEffect(() => {
     if (editor && editor.getHTML() !== content) {
-      editor.commands.setContent(content, false);
+      editor.commands.setContent(content, { emitUpdate: false });
     }
   }, [content, editor]);
 
