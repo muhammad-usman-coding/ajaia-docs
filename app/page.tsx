@@ -57,7 +57,7 @@ export default function HomePage() {
           list = parsed;
           setDocs(parsed);
         }
-      } catch {}
+      } catch { }
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -164,12 +164,12 @@ export default function HomePage() {
       docs.map((d) =>
         d.id === activeDoc.id
           ? {
-              ...d,
-              collaborators: [
-                ...d.collaborators,
-                { email: email.trim(), role: inviteRole },
-              ],
-            }
+            ...d,
+            collaborators: [
+              ...d.collaborators,
+              { email: email.trim(), role: inviteRole },
+            ],
+          }
           : d
       )
     );
@@ -189,6 +189,7 @@ export default function HomePage() {
             <input
               type="text"
               value={activeDoc.title}
+              placeholder="Untitled Document"
               disabled={!canEdit}
               onChange={(e) =>
                 setDocs(
@@ -197,8 +198,18 @@ export default function HomePage() {
                   )
                 )
               }
+              onBlur={() => {
+                if (!activeDoc.title.trim()) {
+                  setDocs(
+                    docs.map((d) =>
+                      d.id === activeDoc.id ? { ...d, title: "Untitled Document" } : d
+                    )
+                  );
+                }
+              }}
               className="rounded-lg border border-transparent px-2 py-1 text-base font-bold hover:border-slate-200 focus:border-emerald-500 focus:outline-none disabled:bg-transparent"
             />
+
           </div>
 
           <div className="flex items-center gap-2">
@@ -209,11 +220,10 @@ export default function HomePage() {
                   key={r}
                   type="button"
                   onClick={() => setRole(r)}
-                  className={`rounded-lg px-2.5 py-1 font-semibold capitalize ${
-                    role === r
+                  className={`rounded-lg px-2.5 py-1 font-semibold capitalize ${role === r
                       ? "bg-white text-emerald-700 shadow-2xs"
                       : "text-slate-600"
-                  }`}
+                    }`}
                 >
                   {r}
                 </button>
@@ -282,11 +292,10 @@ export default function HomePage() {
               <div
                 key={doc.id}
                 onClick={() => setActiveId(doc.id)}
-                className={`flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs ${
-                  doc.id === activeDoc.id
+                className={`flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs ${doc.id === activeDoc.id
                     ? "bg-emerald-50 font-semibold text-emerald-700"
                     : "hover:bg-slate-50"
-                }`}
+                  }`}
               >
                 <span className="truncate">{doc.title}</span>
                 {isOwner && docs.length > 1 && (
@@ -398,9 +407,9 @@ export default function HomePage() {
                     docs.map((d) =>
                       d.id === activeDoc.id
                         ? {
-                            ...d,
-                            linkRole: e.target.value as "viewer" | "editor",
-                          }
+                          ...d,
+                          linkRole: e.target.value as "viewer" | "editor",
+                        }
                         : d
                     )
                   )
